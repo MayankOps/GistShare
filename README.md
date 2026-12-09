@@ -74,9 +74,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser and start sh
 
 ## 🖼️ Screenshots
 
-<img src="https://github.com/user-attachments/assets/362e4271-4010-4560-bc4a-b48d57bd297b" alt="GistShare Homepage" style="max-width: 650px; width: 100%; display: block; margin-bottom: 15px;" />
+<img width="1781" height="1453" alt="image" src="https://github.com/user-attachments/assets/3268a4cb-9608-4b40-a561-fe1d6156c00e" />
 
-<img src="https://github.com/user-attachments/assets/73231f75-c89c-4838-b39c-55bfefd95b0a" alt="Gist Creation Page" style="max-width: 650px; width: 100%; display: block;" />
 
 
 
