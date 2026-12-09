@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<section class="glass-card error-card" aria-labelledby="error-title">
+  <div class="error-illustration-wrap" aria-hidden="true">
+    <svg class="error-illustration" viewBox="0 0 220 190" role="presentation">
+      <g class="error-paper">
+        <rect x="48" y="18" width="116" height="142" rx="18"></rect>
+        <path class="paper-line" d="M70 52h58M70 68h42M70 84h48"></path>
+        <path class="broken-line" d="M72 112h22m34 0h8"></path>
+        <path class="broken-line broken-line-short" d="m105 107 7 10"></path>
+      </g>
+      <circle class="error-badge" cx="157" cy="127" r="25"></circle>
+      <path class="error-mark" d="m148 118 18 18m0-18-18 18"></path>
+    </svg>
+  </div>
+
+  <% if (isExpired) { %>
+    <p class="eyebrow">PASTE EXPIRED</p>
+    <h1 class="error-title" id="error-title">This paste has expired.</h1>
+    <p class="error-copy">Its time limit has run out, so the snippet is no longer available. You can create a fresh paste whenever you’re ready.</p>
+  <% } else { %>
+    <p class="eyebrow">404 · NOT FOUND</p>
+    <h1 class="error-title" id="error-title">We couldn’t find that paste.</h1>
+    <p class="error-copy">The link may be incorrect, or this paste may have been deleted. Check the URL or look up another paste.</p>
+  <% } %>
+
+  <div class="error-actions">
+    <a class="btn btn-primary" href="/">Create a paste</a>
+    <a class="btn btn-ghost" href="/#find-paste">Find a paste</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

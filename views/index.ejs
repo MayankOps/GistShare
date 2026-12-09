@@ -1,38 +1,83 @@
 <%- include('partials/header') %>
 
-<!-- Paste Creation Form -->
-<form action="/new" method="POST">
-  <textarea name="content" rows="10" placeholder="Paste your code..."></textarea>
-  <br>
-  Expire in: 
-  <select name="expire">
-    <option value="">Never</option>
-    <option value="10">10 min</option>
-    <option value="60">1 hour</option>
-    <option value="1440">1 day</option>
-  </select>
-  <button type="submit">Create Paste</button>
-</form>
+<section class="hero" aria-labelledby="hero-title">
+  <p class="eyebrow">A quiet place for code and notes</p>
+  <h1 id="hero-title">Share a snippet,<br><em>without the noise.</em></h1>
+  <p class="hero-copy">Drop in a piece of code or a quick note. Create a link in seconds, and choose how long it should stay around.</p>
+</section>
 
-<% if (message) { %>
-  <p style="color:red;"><%= message %></p>
-<% } %>
+<div class="home-grid">
+  <section class="glass-card compose-card" aria-labelledby="compose-title">
+    <h2 class="card-heading" id="compose-title">Start with a blank page</h2>
+    <p class="card-copy">Your next snippet is only a paste away.</p>
 
-<hr>
+    <form class="compose-form" action="/new" method="POST">
+      <label class="field-label" for="paste-content">Your paste</label>
+      <textarea id="paste-content" name="content" rows="10" placeholder="Paste your code or write a note..." required><%= typeof content === 'undefined' ? '' : content %></textarea>
+      <label class="field-label custom-url-label" for="custom-title">Custom URL <span>(optional)</span></label>
+      <div class="slug-input">
+        <span aria-hidden="true">/paste/</span>
+        <input type="text" id="custom-title" name="customTitle" value="<%= typeof customTitle === 'undefined' ? '' : customTitle %>" maxlength="60" autocomplete="off" placeholder="my-project-notes" aria-describedby="custom-title-hint">
+      </div>
+      <p class="field-hint" id="custom-title-hint">
+        Make a memorable link. Spaces become dashes.
+        <span class="slug-preview">Preview: <code id="custom-title-preview">/paste/custom-url</code></span>
+      </p>
+      <div class="form-bottom">
+        <div class="expiry-field">
+          <label class="field-label" for="paste-expire">Keep this paste</label>
+          <select id="paste-expire" name="expire">
+            <option value="" <%= typeof expire === 'undefined' || !expire ? 'selected' : '' %>>Forever</option>
+            <option value="10" <%= typeof expire !== 'undefined' && expire === '10' ? 'selected' : '' %>>10 minutes</option>
+            <option value="60" <%= typeof expire !== 'undefined' && expire === '60' ? 'selected' : '' %>>1 hour</option>
+            <option value="1440" <%= typeof expire !== 'undefined' && expire === '1440' ? 'selected' : '' %>>1 day</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Create paste <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
 
-<!-- Paste ID Lookup -->
-<h3>🔍 View a Paste by ID</h3>
-<form id="pasteLookupForm" onsubmit="goToPaste(event)">
-  <input type="text" id="pasteIdInput" placeholder="Enter Paste ID" required />
-  <button type="submit">View Paste</button>
-</form>
+    <% if (typeof message !== 'undefined' && message) { %>
+      <p class="form-message" role="alert"><%= message %></p>
+    <% } %>
+  </section>
+
+  <aside class="glass-card lookup-card" id="find-paste" aria-labelledby="lookup-title">
+    <p class="eyebrow">Already have a link?</p>
+    <h2 class="card-heading" id="lookup-title">Find your paste</h2>
+    <p class="card-copy">Enter its ID or custom URL to open a shared snippet.</p>
+    <form class="lookup-form" id="pasteLookupForm" onsubmit="goToPaste(event)">
+      <label class="field-label" for="pasteIdInput">Paste ID or custom URL</label>
+      <input type="text" id="pasteIdInput" placeholder="e.g. abc123xy or project-notes" required>
+      <button class="btn btn-ghost" type="submit">View paste <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="lookup-note">Use the ID or final part of the shared paste link.</p>
+  </aside>
+</div>
 
 <script>
+const customTitleInput = document.getElementById('custom-title');
+const customTitlePreview = document.getElementById('custom-title-preview');
+
+function updateCustomTitlePreview() {
+  const slug = customTitleInput.value
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+  customTitlePreview.textContent = `/paste/${slug || 'custom-url'}`;
+}
+
+customTitleInput.addEventListener('input', updateCustomTitlePreview);
+updateCustomTitlePreview();
+
 function goToPaste(event) {
   event.preventDefault();
   const pasteId = document.getElementById('pasteIdInput').value.trim();
   if (pasteId) {
-    window.location.href = `/paste/${pasteId}`;
+    window.location.href = `/paste/${encodeURIComponent(pasteId)}`;
   }
 }
 </script>

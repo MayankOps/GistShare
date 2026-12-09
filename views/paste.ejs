@@ -1,20 +1,38 @@
 <%- include('partials/header') %>
 
-<h2>Paste ID: <%= paste.pasteId %></h2>
+<article class="glass-card paste-card">
+  <div class="paste-topline">
+    <div>
+      <p class="eyebrow">Your shared snippet</p>
+      <h1 class="paste-heading">A little something<br>to share.</h1>
+      <a class="paste-id" href="/paste/<%= encodeURIComponent(paste.pasteId) %>">
+        <span class="paste-id-label">SHARE URL</span> /paste/<%= paste.pasteId %>
+      </a>
+    </div>
+  </div>
 
-<pre id="code"><%= paste.content %></pre>
+  <pre class="paste-content" id="code"><%= paste.content %></pre>
 
-<button onclick="copyText()">Copy</button>
-
-<form action="/delete/<%= paste.pasteId %>" method="POST" style="display:inline;">
-  <button>Delete</button>
-</form>
+  <div class="paste-actions">
+    <button class="btn btn-primary" type="button" onclick="copyLink()">Copy share link</button>
+    <button class="btn btn-ghost" type="button" onclick="copyText()">Copy contents</button>
+    <form action="/delete/<%= paste.pasteId %>" method="POST">
+      <button class="btn btn-ghost" type="submit">Delete paste</button>
+    </form>
+  </div>
+</article>
 
 <script>
 function copyText() {
   const text = document.getElementById('code').innerText;
   navigator.clipboard.writeText(text).then(() => {
-    alert("Copied to clipboard!");
+    alert('Paste contents copied to clipboard!');
+  });
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    alert('Share link copied to clipboard!');
   });
 }
 </script>

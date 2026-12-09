@@ -1,19 +1,18 @@
 ## 🚀 Overview
 
-**GistShare** is a modern, lightweight, and privacy-first web platform for creating, sharing, and discovering beautifully-highlighted code snippets in an instant. Ideal for developers, teams, hackathons, interviews, or anyone seeking a frictionless snippet sharing experience—no account required.
+**GistShare** is a lightweight web app for creating and sharing code snippets or notes. Create a paste without an account, choose how long it remains available, and share it using a generated link or a memorable custom URL.
 
-Whether you want to share a quick fix or collaborate with peers, **GistShare** lets you focus on your code, not setup.
+Whether you want to share a quick fix or a short note, **GistShare** lets you focus on your content, not setup.
 
 ## ✨ Features
 
-- 🚩 **Create & Share Instantly:** Paste code, select language, get a shareable link — no sign-up needed.
-- 🌐 **Discover & Browse:** Explore public gists from the community filtered by language, tags, and recency.
-- 🖌️ **Automatic Syntax Highlighting:** Supports 35+ programming languages with beautiful color themes.
-- 🔒 **Privacy-First:** Option to make gists public or private with unlisted links.
-- 💬 **Collaborate & Comment:** Discuss code snippets directly, enhancing teamwork.
-- 📱 **Responsive Design:** Works seamlessly on mobile, tablet, and desktop.
-- ⚡ **Fast & Lightweight:** Built on Node.js, Express, and EJS with minimal dependencies.
-- 🛠️ **Open Source & Extensible:** MIT License; contributions welcome.
+- 🚩 **Create & Share:** Save code snippets or notes and share them without signing up.
+- 🔗 **Custom URLs:** Choose an optional URL slug, such as `my-project-notes`. Slugs are lowercased, spaces and punctuation become hyphens, and duplicate slugs are rejected. Leave the field blank for a generated ID.
+- ⏳ **Paste Expiration:** Keep a paste indefinitely or let it expire after 10 minutes, 1 hour, or 1 day.
+- 🔍 **Find a Paste:** Open a paste using its generated ID or custom URL slug.
+- 📋 **Copy and Delete:** Copy the share link or paste contents, or delete a paste.
+- 🎨 **Responsive Glass UI:** A responsive interface with animated pages for missing and expired pastes.
+- ⚡ **Lightweight Stack:** Built with Node.js, Express, EJS, and MongoDB.
 
 ## 🗂 Project Structure
 
@@ -31,7 +30,7 @@ Whether you want to share a quick fix or collaborate with peers, **GistShare** l
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v14 or newer)
+- [Node.js](https://nodejs.org/) (22.x, 24.x, or 26+)
 - npm (comes with Node.js) or Yarn
 
 ### Installation Steps
@@ -59,23 +58,19 @@ Open [http://localhost:3000](http://localhost:3000) in your browser and start sh
 
 ## 🛠 Usage
 
-### Creating a New Gist
+### Creating a Paste
 
-1. Click the **"New Gist"** button on the homepage.
-2. Paste your code snippet into the editor.
-3. Select the programming language from the dropdown.
-4. Optionally add tags or a description.
-5. Click **Create** to generate a unique, shareable link.
+1. Enter your code or note in the paste editor.
+2. Optionally enter a custom URL slug. For example, `My Project Notes` becomes `/paste/my-project-notes`. Slugs can be up to 60 characters; if left blank, GistShare generates an ID.
+3. Choose whether the paste lasts forever, 10 minutes, 1 hour, or 1 day.
+4. Click **Create paste**. The app opens the paste and displays its share link.
 
-### Browsing & Discovering Gists
+### Opening and Managing a Paste
 
-- Head over to the **Explore** section to search and filter public gists by language, tags, or newest.
-- Click any gist to view details, code, and a comments section.
-
-### Collaboration
-
-- Leave comments and feedback on public gists.
-- Share unlisted links to private snippets with teammates safely.
+- Enter a paste ID or custom URL slug in **Find your paste** to open it.
+- Use **Copy share link** or **Copy contents** on the paste page to copy either value.
+- Select **Delete paste** to remove a paste.
+- If a link does not exist, GistShare displays a 404 page. Expired pastes display a separate expired page.
 
 ## 🖼️ Screenshots
 
@@ -91,13 +86,13 @@ Open [http://localhost:3000](http://localhost:3000) in your browser and start sh
 A: Yes! GistShare is fully open source and free under the MIT License.
 
 **Q: Do I need an account to create or share snippets?**  
-A: No account is required for creating and sharing gists. Some features like commenting may require simple sign-in to protect privacy.
+A: No account is required.
 
-**Q: What languages are supported?**  
-A: Supports over 35 popular programming languages including JavaScript, Python, Java, C++, Go, Ruby, and many more with syntax highlighting.
+**Q: How do custom URLs work?**  
+A: Enter a custom slug when creating a paste. It is converted to lowercase, with spaces and punctuation replaced by hyphens. If the slug is already in use, choose another one.
 
-**Q: Can I keep my snippets private?**  
-A: Yes, mark gists as private during creation; they are unlisted and only accessible via direct links.
+**Q: What happens when a paste expires?**  
+A: Its link displays an expired-paste page, and the paste is no longer available.
 
 **Q: How do I contribute?**  
 A: Please read the [Contributing](#contributing) section below for guidelines on submitting feedback, bug fixes, and features.
